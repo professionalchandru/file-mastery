@@ -118,18 +118,23 @@ const FileUploader: React.FC<FileUploaderProps> = ({
         onDragOver={handleDragOver}
         onDrop={handleDrop}
         className={`
-          relative border-2 border-dashed rounded-xl transition-all duration-300 ease-out
+          relative border-2 border-dashed rounded-xl transition-all duration-300 ease-out overflow-hidden
           ${hasFiles ? "p-6" : "p-12"}
           ${
             isDragging
-              ? "border-primary-500 bg-primary-50/50 scale-[1.01] shadow-lg"
+              ? "border-primary-600 bg-gradient-to-br from-primary-50 via-blue-50 to-indigo-50 scale-[1.02] shadow-2xl ring-4 ring-primary-200/50"
               : "border-gray-300 bg-white hover:border-primary-400 hover:bg-gray-50/50 hover:shadow-md"
           }
           hidden sm:block
         `}
       >
+        {/* Animated background overlay when dragging */}
+        {isDragging && (
+          <div className="absolute inset-0 bg-gradient-to-br from-primary-100/30 to-blue-100/30 animate-pulse pointer-events-none" />
+        )}
+
         <div
-          className={`flex ${
+          className={`relative z-10 flex ${
             hasFiles ? "flex-row" : "flex-col"
           } items-center justify-center text-center ${
             hasFiles ? "gap-6" : "space-y-5"
@@ -140,13 +145,21 @@ const FileUploader: React.FC<FileUploaderProps> = ({
             <div
               className={`
                 p-3 rounded-full transition-all duration-300
-                ${isDragging ? "bg-primary-100 scale-110" : "bg-primary-50"}
+                ${
+                  isDragging
+                    ? "bg-primary-200 scale-125 shadow-lg"
+                    : "bg-primary-50"
+                }
               `}
             >
               <UploadIcon
                 className={`
                   w-10 h-10 transition-all duration-300
-                  ${isDragging ? "text-primary-600" : "text-primary-500"}
+                  ${
+                    isDragging
+                      ? "text-primary-700 animate-bounce"
+                      : "text-primary-500"
+                  }
                 `}
               />
             </div>
@@ -157,7 +170,9 @@ const FileUploader: React.FC<FileUploaderProps> = ({
             <h3
               className={`${
                 hasFiles ? "text-base" : "text-xl"
-              } font-bold text-gray-800`}
+              } font-bold transition-colors duration-300 ${
+                isDragging ? "text-primary-700" : "text-gray-800"
+              }`}
             >
               {isDragging
                 ? "Drop files here"
@@ -167,8 +182,16 @@ const FileUploader: React.FC<FileUploaderProps> = ({
             </h3>
             {!hasFiles && (
               <>
-                <p className="text-sm text-gray-600 max-w-md leading-relaxed">
-                  Drag and drop files here, or click the button below to browse
+                <p
+                  className={`text-sm max-w-md leading-relaxed transition-colors duration-300 ${
+                    isDragging
+                      ? "text-primary-600 font-medium"
+                      : "text-gray-600"
+                  }`}
+                >
+                  {isDragging
+                    ? "Release to upload your files"
+                    : "Drag and drop files here, or click the button below to browse"}
                 </p>
                 <p className="text-xs text-gray-500 font-medium">
                   JPG, PNG, GIF, WEBP • Max 5MB per file

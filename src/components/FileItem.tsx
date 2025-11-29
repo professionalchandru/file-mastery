@@ -111,26 +111,37 @@ const FileItem: React.FC<FileItemProps> = ({ file, onRemove, onRetry }) => {
         >
           {name}
         </p>
-        <div className="flex items-center justify-between gap-1">
-          <p className="text-[9px] xs:text-[10px] sm:text-xs text-gray-500 truncate">
-            {formatFileSize(size)}
-          </p>
-          <span
-            className={`text-[9px] xs:text-[10px] sm:text-xs font-medium whitespace-nowrap ${
-              status === UPLOAD_STATUS.ERROR
-                ? "text-red-600"
-                : status === UPLOAD_STATUS.SUCCESS
-                ? "text-green-600"
-                : status === UPLOAD_STATUS.UPLOADING
-                ? "text-primary-600"
-                : "text-gray-600"
-            }`}
-          >
-            {status === UPLOAD_STATUS.UPLOADING
-              ? `${progress}%`
-              : getStatusText()}
-          </span>
-        </div>
+        {/* Failed State - Show file size and error in separate lines */}
+        {status === UPLOAD_STATUS.ERROR ? (
+          <div className="space-y-0.5">
+            <p className="text-[9px] xs:text-[10px] sm:text-xs text-gray-600 font-medium">
+              {formatFileSize(size)}
+            </p>
+            <p className="text-[9px] xs:text-[10px] sm:text-xs text-red-600 font-semibold break-words leading-tight">
+              {error || "Upload failed"}
+            </p>
+          </div>
+        ) : (
+          /* Normal State - Single line with size and status */
+          <div className="flex items-center justify-between gap-1">
+            <p className="text-[9px] xs:text-[10px] sm:text-xs text-gray-500">
+              {formatFileSize(size)}
+            </p>
+            <span
+              className={`text-[9px] xs:text-[10px] sm:text-xs font-medium whitespace-nowrap ${
+                status === UPLOAD_STATUS.SUCCESS
+                  ? "text-green-600"
+                  : status === UPLOAD_STATUS.UPLOADING
+                  ? "text-primary-600"
+                  : "text-gray-600"
+              }`}
+            >
+              {status === UPLOAD_STATUS.UPLOADING
+                ? `${progress}%`
+                : getStatusText()}
+            </span>
+          </div>
+        )}
       </div>
     </div>
   );
