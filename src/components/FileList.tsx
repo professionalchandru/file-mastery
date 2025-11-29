@@ -54,11 +54,11 @@ const FileList: React.FC<FileListProps> = ({
     <div className="mt-4 xs:mt-6 md:mt-8">
       {/* Tabs */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 mb-3 xs:mb-4 md:mb-5">
-        {/* Tab Buttons - Scrollable on mobile */}
-        <div className="flex items-center gap-1 xs:gap-1.5 md:gap-2 overflow-x-auto pb-2 sm:pb-0 -mx-1 px-1 sm:mx-0 sm:px-0 scrollbar-thin">
+        {/* Tab Buttons - Grid on mobile, flex on desktop */}
+        <div className="grid grid-cols-2 sm:flex sm:items-center gap-1.5 xs:gap-2">
           <button
             onClick={() => setActiveTab("all")}
-            className={`px-2.5 xs:px-3 md:px-4 py-1.5 md:py-2 text-[11px] xs:text-xs md:text-sm font-semibold rounded-md xs:rounded-lg transition-all duration-200 whitespace-nowrap ${
+            className={`px-2.5 xs:px-3 md:px-4 py-1.5 md:py-2 text-[11px] xs:text-xs md:text-sm font-semibold rounded-md xs:rounded-lg transition-all duration-200 ${
               activeTab === "all"
                 ? "bg-primary-600 text-white shadow-sm"
                 : "bg-gray-100 text-gray-700 hover:bg-gray-200"
@@ -68,7 +68,7 @@ const FileList: React.FC<FileListProps> = ({
           </button>
           <button
             onClick={() => setActiveTab("uploading")}
-            className={`px-2.5 xs:px-3 md:px-4 py-1.5 md:py-2 text-[11px] xs:text-xs md:text-sm font-semibold rounded-md xs:rounded-lg transition-all duration-200 whitespace-nowrap ${
+            className={`px-2.5 xs:px-3 md:px-4 py-1.5 md:py-2 text-[11px] xs:text-xs md:text-sm font-semibold rounded-md xs:rounded-lg transition-all duration-200 ${
               activeTab === "uploading"
                 ? "bg-yellow-600 text-white shadow-sm"
                 : "bg-gray-100 text-gray-700 hover:bg-gray-200"
@@ -78,7 +78,7 @@ const FileList: React.FC<FileListProps> = ({
           </button>
           <button
             onClick={() => setActiveTab("uploaded")}
-            className={`px-2.5 xs:px-3 md:px-4 py-1.5 md:py-2 text-[11px] xs:text-xs md:text-sm font-semibold rounded-md xs:rounded-lg transition-all duration-200 whitespace-nowrap ${
+            className={`px-2.5 xs:px-3 md:px-4 py-1.5 md:py-2 text-[11px] xs:text-xs md:text-sm font-semibold rounded-md xs:rounded-lg transition-all duration-200 ${
               activeTab === "uploaded"
                 ? "bg-green-600 text-white shadow-sm"
                 : "bg-gray-100 text-gray-700 hover:bg-gray-200"
@@ -88,7 +88,7 @@ const FileList: React.FC<FileListProps> = ({
           </button>
           <button
             onClick={() => setActiveTab("failed")}
-            className={`px-2.5 xs:px-3 md:px-4 py-1.5 md:py-2 text-[11px] xs:text-xs md:text-sm font-semibold rounded-md xs:rounded-lg transition-all duration-200 whitespace-nowrap ${
+            className={`px-2.5 xs:px-3 md:px-4 py-1.5 md:py-2 text-[11px] xs:text-xs md:text-sm font-semibold rounded-md xs:rounded-lg transition-all duration-200 ${
               activeTab === "failed"
                 ? "bg-red-600 text-white shadow-sm"
                 : "bg-gray-100 text-gray-700 hover:bg-gray-200"
